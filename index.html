@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bhuvana Krishnan | Interactive Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink:#f7c6d9;
+  --blue:#cfe9ff;
+  --white:#ffffff;
+  --dark:#1f2937;
+  --accent:#6b8cff;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,var(--pink),var(--white),var(--blue));
+  color:var(--dark);
+}
+
+/* ---------- Header ---------- */
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:100;
+  backdrop-filter:blur(12px);
+  background:rgba(255,255,255,.6);
+}
+
+nav{
+  max-width:1200px;
+  margin:auto;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+nav h1{
+  font-size:22px;
+  color:var(--accent);
+}
+
+.nav-links{
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+
+.nav-links a{
+  font-size:14px;
+  font-weight:500;
+}
+
+/* ---------- Layout ---------- */
+main{
+  max-width:1200px;
+  margin:auto;
+  padding-top:110px;
+}
+
+section{
+  padding:70px 20px;
+  opacity:0;
+  transform:translateY(40px);
+  transition:all .9s ease;
+}
+
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+h2,h3{
+  color:var(--accent);
+  margin-bottom:14px;
+}
+
+/* ---------- Cards ---------- */
+.card{
+  background:rgba(255,255,255,.75);
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,.08);
+  transition:.4s;
+}
+
+.card:hover{
+  transform:translateY(-8px) scale(1.02);
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 18px;
+  border-radius:30px;
+  font-size:14px;
+  background:linear-gradient(135deg,#9aa8ff,#6b8cff);
+  color:white;
+}
+
+/* ---------- Grid ---------- */
+.grid{
+  display:grid;
+  gap:20px;
+}
+
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+
+/* ---------- Skill ---------- */
+.skill{
+  text-align:center;
+}
+
+.skill i{
+  font-size:26px;
+  color:var(--accent);
+  margin-bottom:6px;
+}
+
+/* ---------- Project ---------- */
+.project i{
+  color:var(--accent);
+}
+
+/* ---------- Footer ---------- */
+footer{
+  text-align:center;
+  padding:30px;
+  font-size:13px;
+  color:#555;
+}
+
+/* ---------- Slice Animation ---------- */
+.slice{
+  position:relative;
+  overflow:hidden;
+}
+
+.slice::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.6),transparent);
+  transform:translateX(-100%);
+}
+
+.slice:hover::before{
+  animation:slice 1s;
+}
+
+@keyframes slice{
+  to{transform:translateX(100%)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <h1>Bhuvana Krishnan</h1>
+    <div class="nav-links">
+      <a href="#profile">Profile</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" href="https://github.com/bhuvanakrishnan307-sudo" target="_blank">
+        <i class="fa-brands fa-github"></i> GitHub
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- Profile -->
+<section id="profile">
+  <h2>Hi, I’m Bhuvana 👋</h2>
+  <p>
+    Motivated MCA graduate with a strong foundation in full-stack development and a passion for UI/UX design.
+    Proficient in MERN stack with hands-on experience in React.js, Node.js, and MySQL.
+    Skilled in building user-friendly web apps, integrating APIs, and solving real-world problems.
+  </p>
+
+  <div style="margin:24px 0">
+    <a class="btn" href="#projects">View Projects</a>
+    <a class="btn" href="#contact">Contact Me</a>
+  </div>
+
+  <div class="grid grid-3">
+    <div class="card slice"><i class="fa-solid fa-location-dot"></i> Banglore, Karnataka, 560016</div>
+    <div class="card slice"><i class="fa-solid fa-envelope"></i> bhuvanakrishnan307@gmail.com</div>
+    <div class="card slice"><i class="fa-solid fa-phone"></i> 93602 70077</div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <h3><i class="fa-solid fa-book"></i> Skills</h3>
+  <div class="grid grid-4">
+    <div class="card skill slice"><i class="fa-brands fa-react"></i>React.js</div>
+    <div class="card skill slice"><i class="fa-brands fa-node"></i>Node.js</div>
+    <div class="card skill slice"><i class="fa-solid fa-server"></i>Express.js</div>
+    <div class="card skill slice"><i class="fa-solid fa-database"></i>MongoDB</div>
+    <div class="card skill slice"><i class="fa-brands fa-css3-alt"></i>Tailwind CSS</div>
+    <div class="card skill slice"><i class="fa-brands fa-python"></i>Python</div>
+    <div class="card skill slice"><i class="fa-solid fa-database"></i>MySQL</div>
+  </div>
+</section>
+
+<!-- Projects -->
+<!-- Projects -->
+<section id="projects">
+  <h3><i class="fa-solid fa-code"></i> Projects</h3>
+  <div class="grid grid-3">
+    <div class="card project slice">
+      <h4>Pharmacy Management System</h4>
+      <p>Full-stack pharmacy inventory and billing app (frontend + backend) with CRUD, user roles, and real-time updates.</p>
+      <p><b>Tech:</b> React, Node.js, MySQL, Express</p>
+      <a class="btn" href="https://github.com/bhuvanakrishnan307-sudo/pharmacy_management" target="_blank">
+        <i class="fa-brands fa-github"></i> View on GitHub
+      </a>
+    </div>
+
+    <div class="card project slice">
+      <h4>Delivery Management</h4>
+      <p>Repository for a delivery management system (backend/frontend).</p>
+      <p><b>Tech:</b> Golang, React, Docker</p>
+      <a class="btn" href="https://github.com/bhuvanakrishnan307-sudo/Deliver_management" target="_blank">
+        <i class="fa-brands fa-github"></i> View on GitHub
+      </a>
+    </div>
+
+    <div class="card project slice">
+      <h4>Infotech Frontend Assignment</h4>
+      <p>Figma-to-HTML/CSS conversion project (responsive layout, Flex/Grid).</p>
+      <p><b>Tech:</b> HTML, CSS</p>
+      <a class="btn" href="https://github.com/bhuvanakrishnan307-sudo/infotech-frontend-assignment" target="_blank">
+        <i class="fa-brands fa-github"></i> View on GitHub
+      </a>
+    </div>
+
+    <div class="card project slice">
+      <h4>Python Utilities (collection)</h4>
+      <p>Small Python programs: arrays, frequency counting, and spreadsheet helpers.</p>
+      <a class="btn" href="https://github.com/bhuvanakrishnan307-sudo" target="_blank">
+        <i class="fa-brands fa-github"></i> View on GitHub
+      </a>
+    </div>
+
+    <div class="card project slice">
+      <h4>Narpavi Website</h4>
+      <p>Portfolio/website project showcasing UI, animations, and interactivity.</p>
+      <p><b>Tech:</b> HTML, CSS, JS, React</p>
+      <a class="btn" href="https://github.com/bhuvanakrishnan307-sudo/Narpavi_website" target="_blank">
+        <i class="fa-brands fa-github"></i> View on GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- Internship -->
+<section>
+  <h3><i class="fa-solid fa-briefcase"></i> Internship</h3>
+  <div class="card slice">
+    <h4>Full Stack Developer Intern – Educer Infinity, Madurai</h4>
+    <p>Jan 2025 – Apr 2025</p>
+    <ul>
+      <li>Smart Pill Dispenser and Pharmacy Automation System</li>
+      <li>React.js UI development</li>
+      <li>Node.js + MySQL backend</li>
+      <li>Inventory, invoice, role-based login</li>
+      <li>Dashboard & debugging</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Education -->
+<section>
+  <h3><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+  <div class="grid grid-3">
+    <div class="card slice">
+      <h4>MCA</h4>
+      <p>V.V. Vanniaperumal College for Women</p>
+      <p>2023 – 2025 | CGPA: 7.94</p>
+    </div>
+    <div class="card slice">
+      <h4>BCA</h4>
+      <p>V.V. Vanniaperumal College for Women</p>
+      <p>2020 – 2023 | CGPA: 7.32</p>
+    </div>
+  </div>
+</section>
+
+<!-- Certifications -->
+<section>
+  <h3><i class="fa-solid fa-award"></i> Certifications</h3>
+  <div class="card slice">
+    Certificate of Excellence in Full Stack Development Training – DCE Technology (Mar 2025)
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <h3><i class="fa-solid fa-envelope"></i> Contact</h3>
+  <div class="grid grid-3">
+    <a class="card slice" href="mailto:bhuvanakrishnan307@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+    <a class="card slice" href="https://github.com/bhuvanakrishnan307-sudo" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+    <a class="card slice" href="https://www.linkedin.com/in/bhuvaneswari-krishnan-0963b3284" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 2025 Bhuvana Krishnan — Interactive Portfolio
+</footer>
+
+<script>
+const sections=document.querySelectorAll("section");
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting)e.target.classList.add("show");
+  });
+},{threshold:.2});
+
+sections.forEach(s=>observer.observe(s));
+</script>
+
+</body>
+</html>
