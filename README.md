@@ -30,8 +30,7 @@ Bhuvana_Portfolio/
 ├─ images/ # Portfolio images and assets
 └─ README.md # Project documentation
 
-yaml
-Copy code
+
 
 ---
 
